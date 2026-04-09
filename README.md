@@ -1,34 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+🚀 Board App
 
-## Getting Started
+Uma aplicação moderna construída com Next.js, utilizando autenticação via GitHub e banco de dados PostgreSQL. Ideal para gerenciar tarefas, boards ou qualquer fluxo organizado de trabalho.
 
-First, run the development server:
+✨ Tecnologias
+⚡ Next.js
+🧠 TypeScript
+🗄️ PostgreSQL
+🔐 Better Auth
+📦 PNPM
+🐳 Docker
+📦 Configuração do Ambiente
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Crie um arquivo .env na raiz do projeto com as seguintes variáveis:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/board"
+BETTER_AUTH_SECRET="OUX1BLjyvxb0xihXPZ0vjM0zYGrTHA2M"
+BETTER_AUTH_URL="http://localhost:3000"
+GITHUB_CLIENT_ID="Ov23XXXXXXXX8F6lg"
+GITHUB_CLIENT_SECRET="76885XXXXXXXXXXXXX2c6c"
+🔑 Como obter credenciais do GitHub
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para habilitar login com GitHub:
 
-## Learn More
+Acesse: https://github.com/settings/developers
+Clique em "New OAuth App"
+Preencha:
+Application name: nome da sua aplicação
+Homepage URL: http://localhost:3000
+Authorization callback URL: http://localhost:3000/api/auth/callback/github
+Clique em Create application
+Copie:
+Client ID
+Client Secret
 
-To learn more about Next.js, take a look at the following resources:
+E adicione no seu .env.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+🐳 Rodando o PostgreSQL com Docker
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Execute o comando abaixo para subir o banco:
 
-## Deploy on Vercel
+docker run --name board-postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=board \
+  -p 5432:5432 \
+  -d postgres
+🛠️ Setup do Projeto
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Instale as dependências:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+pnpm install
+🗄️ Banco de Dados
+
+Execute as migrations:
+
+pnpm run db:migrate
+
+Popule o banco com dados iniciais:
+
+pnpm run db:seed
+▶️ Rodando a aplicação
+
+Inicie o servidor de desenvolvimento:
+
+pnpm run dev
+
+Acesse em:
+
+http://localhost:3000
+📁 Estrutura do Projeto
+.
+├── app/
+├── components/
+├── lib/
+├── prisma/
+├── public/
+└── styles/
+📌 Observações
+Certifique-se que o PostgreSQL esteja rodando antes de executar as migrations.
+As credenciais do GitHub são obrigatórias para autenticação funcionar.
+Use .env.local para ambientes locais, se preferir.
+💡 Dica
+
+Caso algo não funcione:
+
+pnpm install
+pnpm run db:migrate
+pnpm run db:seed
+pnpm run dev
